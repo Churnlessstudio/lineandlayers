@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINEN & LAYERS — Luxury in Linen. Comfort in Layers.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --off-black: #111111;
+      --dark: #1a1a1a;
+      --cream: #f0ebe3;
+      --sand: #c9b99a;
+      --warm-white: #faf8f5;
+      --muted: #888888;
+      --accent: #c8a96e;
+      --text: #e8e2d9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--black);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Custom Cursor ── */
+    .cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(200,169,110,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease;
+    }
+    body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 18px; height: 18px; }
+    body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 54px; height: 54px; border-color: var(--accent); }
+
+    /* ── Header ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      transition: background 0.5s ease, backdrop-filter 0.5s ease;
+    }
+    header.scrolled {
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(200,169,110,0.12);
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    nav { display: flex; align-items: center; gap: 36px; }
+    nav a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    nav a:hover { opacity: 1; color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--black) !important;
+      opacity: 1 !important;
+      padding: 10px 22px;
+      font-weight: 700 !important;
+      letter-spacing: 2px;
+      transition: background 0.2s ease !important;
+    }
+    .nav-cta:hover { background: var(--cream) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1010;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--cream);
+      transition: all 0.3s ease;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--black);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.0) 40%, rgba(10,10,10,0.8) 100%),
+        url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1800&q=90&auto=format&fit=crop') center/cover no-repeat;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 60px 90px;
+      max-width: 900px;
+    }
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 10vw, 160px);
+      line-height: 0.9;
+      color: var(--warm-white);
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.75em;
+    }
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: rgba(232,226,217,0.7);
+      margin-top: 24px;
+      max-width: 440px;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 36px;
+      background: var(--accent);
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .btn-primary:hover { background: var(--cream); transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-block;
+      padding: 16px 36px;
+      border: 1px solid rgba(232,226,217,0.3);
+      color: var(--text);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      right: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(232,226,217,0.4);
+      opacity: 0;
+      animation: fadeIn 1s ease 1.4s forwards;
+    }
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+      transform-origin: left;
+      animation: growLine 1.2s ease 1.6s both;
+    }
+
+    /* ── Marquee ── */
+    .marquee-section {
+      background: var(--accent);
+      overflow: hidden;
+      padding: 14px 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px;
+      letter-spacing: 4px;
+      color: var(--black);
+      padding: 0 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+    }
+    .marquee-item::after {
+      content: '✦';
+      font-size: 10px;
+    }
+
+    /* ── Sections Common ── */
+    section { position: relative; }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 6vw, 96px);
+      line-height: 0.95;
+      color: var(--cream);
+      letter-spacing: 1px;
+    }
+    .section-heading em {
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+      color: var(--sand);
+      font-size: 0.85em;
+    }
+
+    /* ── About ── */
+    #about {
+      background: var(--off-black);
+      padding: 120px 60px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .about-text { }
+    .about-text .section-heading { margin-bottom: 32px; }
+    .about-body {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(232,226,217,0.65);
+      margin-bottom: 24px;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(200,169,110,0.15);
+      margin-top: 56px;
+      border: 1px solid rgba(200,169,110,0.15);
+    }
+    .stat {
+      padding: 32px 24px;
+      background: var(--off-black);
+      text-align: center;
+    }
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      color: var(--accent);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .about-image {
+      position: relative;
+      height: 600px;
+      overflow: hidden;
+    }
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%) contrast(1.05);
+      transition: transform 0.8s ease, filter 0.5s ease;
+    }
+    .about-image:hover img { transform: scale(1.04); filter: grayscale(0%) contrast(1.05); }
+    .about-image-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--accent);
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 10px 18px;
+    }
+
+    /* ── Collections ── */
+    #collections {
+      background: var(--black);
+      padding: 120px 60px;
+    }
+    .collections-header {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .collections-header-left {}
+    .collections-header-right {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 280px;
+      line-height: 1.7;
+      text-align: right;
+    }
+    .collections-filter {
+      display: flex;
+      gap: 4px;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+    }
+    .filter-btn {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      background: transparent;
+      border: 1px solid rgba(232,226,217,0.12);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--black);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--dark);
+      cursor: pointer;
+    }
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
+      filter: grayscale(15%);
+    }
+    .product-card:hover img { transform: scale(1.08); filter: grayscale(0%); }
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+    .product-card:hover .product-overlay { opacity: 1; }
+    .product-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .product-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--warm-white);
+      letter-spacing: 1px;
+    }
+    .product-action {
+      margin-top: 12px;
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+    }
+    .product-card-info {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+    }
+    .product-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+    }
+
+    /* ── Featured Banner ── */
+    #featured {
+      position: relative;
+      height: 70vh;
+      min-height: 500px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .featured-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1503341338985-95f5f5b28b4e?w=1600&q=90&auto=format&fit=crop') center/cover no-repeat;
+      filter: brightness(0.35);
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+    #featured:hover .featured-bg { transform: scale(1); }
+    .featured-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 60px;
+      max-width: 800px;
+    }
+    .featured-content .section-label { margin-bottom: 20px; }
+    .featured-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 7vw, 110px);
+      line-height: 0.92;
+      color: var(--warm-white);
+    }
+    .featured-title em {
+      color: var(--accent);
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.82em;
+    }
+    .featured-desc {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(232,226,217,0.6);
+      max-width: 400px;
+      line-height: 1.8;
+      margin: 24px 0 36px;
+    }
+
+    /* ── Process ── */
+    #process {
+      background: var(--off-black);
+      padding: 120px 60px;
+    }
+    .process-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .process-header { margin-bottom: 80px; }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .process-step {
+      background: var(--dark);
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease;
+    }
+    .process-step::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .process-step:hover { background: rgba(200,169,110,0.06); }
+    .process-step:hover::before { transform: scaleX(1); }
+    .step-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      color: rgba(200,169,110,0.08);
+      line-height: 1;
+      position: absolute;
+      top: 16px; right: 20px;
+    }
+    .step-icon {
+      font-size: 28px;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 1px;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+    .step-desc {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(232,226,217,0.5);
+    }
+
+    /* ── Testimonials ── */
+    #testimonials {
+      background: var(--black);
+      padding: 120px 60px;
+      overflow: hidden;
+    }
+    .testimonials-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .testimonials-header { margin-bottom: 60px; }
+    .testimonials-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      cursor: grab;
+    }
+    .testimonials-track::-webkit-scrollbar { display: none; }
+    .testimonials-track.dragging { cursor: grabbing; }
+    .testimonial-card {
+      flex-shrink: 0;
+      width: 360px;
+      background: var(--off-black);
+      border: 1px solid rgba(200,169,110,0.12);
+      padding: 40px 36px;
+    }
+    .testimonial-stars {
+      color: var(--accent);
+      font-size: 14px;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+    .testimonial-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1.7;
+      color: rgba(232,226,217,0.8);
+      margin-bottom: 28px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--dark);
+      overflow: hidden;
+    }
+    .testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .testimonial-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--cream);
+      text-transform: uppercase;
+    }
+    .testimonial-location {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── Instagram ── */
+    #instagram {
+      background: var(--off-black);
+      padding: 100px 60px;
+    }
+    .instagram-inner { max-width: 1200px; margin: 0 auto; }
+    .instagram-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .instagram-handle {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      color: var(--cream);
+      letter-spacing: 2px;
+    }
+    .instagram-handle a { color: var(--accent); text-decoration: none; }
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+    }
+    .insta-item {
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--dark);
+      position: relative;
+      cursor: pointer;
+    }
+    .insta-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.4s ease;
+      filter: grayscale(20%);
+    }
+    .insta-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(200,169,110,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .insta-item:hover .insta-overlay { opacity: 1; }
+    .insta-icon { font-size: 24px; }
+
+    /* ── Contact ── */
+    #contact {
+      background: var(--black);
+      padding: 120px 60px;
+    }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: start;
+    }
+    .contact-left {}
+    .contact-left .section-heading { margin-bottom: 24px; }
+    .contact-left p {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-detail {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(200,169,110,0.1);
+    }
+    .contact-detail:last-child { border-bottom: none; }
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(200,169,110,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .contact-detail-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .contact-detail-value {
+      font-size: 14px;
+      color: var(--cream);
+      line-height: 1.5;
+    }
+
+    .contact-form { }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      background: var(--off-black);
+      border: 1px solid rgba(232,226,217,0.1);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      padding: 14px 18px;
+      outline: none;
+      transition: border-color 0.2s ease;
+      appearance: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select { cursor: pointer; }
+    .form-submit {
+      width: 100%;
+      padding: 18px;
+      background: var(--accent);
+      border: none;
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--cream); transform: translateY(-2px); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--off-black);
+      border-top: 1px solid rgba(200,169,110,0.12);
+      padding: 60px 60px 40px;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(200,169,110,0.1);
+      margin-bottom: 40px;
+    }
+    .footer-brand .logo { display: block; font-size: 26px; margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 240px;
+      margin-bottom: 28px;
+    }
+    .social-links { display: flex; gap: 12px; }
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(200,169,110,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .social-link:hover { border-color: var(--accent); color: var(--black); background: var(--accent); }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-bottom p {
+      font-size: 12px;
+      color: rgba(136,136,136,0.6);
+      letter-spacing: 1px;
+    }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a {
+      font-size: 12px;
+      color: rgba(136,136,136,0.6);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: var(--accent); }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes growLine {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── Mobile Menu ── */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 1005;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      letter-spacing: 3px;
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+      header { padding: 0 24px; }
+      nav { display: none; }
+      .hamburger { display: flex; }
+      #hero { min-height: 100svh; }
+      .hero-content { padding: 0 24px 80px; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-ghost { text-align: center; }
+      .hero-scroll-hint { right: 24px; }
+      #about { padding: 80px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-image { height: 400px; }
+      #collections { padding: 80px 24px; }
+      .collections-header { flex-direction: column; align-items: flex-start; }
+      .collections-header-right { text-align: left; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      #featured { height: 60vh; }
+      .featured-content { padding: 0 24px; }
+      #process { padding: 80px 24px; }
+      .process-steps { grid-template-columns: 1fr; }
+      #testimonials { padding: 80px 24px; }
+      #instagram { padding: 80px 24px; }
+      .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+      #contact { padding: 80px 24px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 60px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 60px 24px 32px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr; }
+      .instagram-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#collections" onclick="closeMobile()">Shop</a>
+  <a href="#process" onclick="closeMobile()">Story</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</nav>
+
+<!-- Header -->
+<header id="header">
+  <a class="logo" href="#hero">LINEN <span>&</span> LAYERS</a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#collections">Shop</a>
+    <a href="#process">Story</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span id="h1"></span>
+    <span id="h2"></span>
+    <span id="h3"></span>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Doha, Qatar — New Collection 2025</p>
+    <h1 class="hero-title">LUXURY<br>IN <em>Linen.</em><br>COMFORT<br>IN LAYERS.</h1>
+    <p class="hero-sub">Premium athleisure crafted for the modern lifestyle. From the padel court to the city streets — wear less, feel more.</p>
+    <div class="hero-actions">
+      <a href="#collections" class="btn-primary">Shop Now</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to Explore
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Luxury Athleisure</span>
+    <span class="marquee-item">Doha, Qatar</span>
+    <span class="marquee-item">Premium Linen</span>
+    <span class="marquee-item">Padel Culture</span>
+    <span class="marquee-item">New Collection 2025</span>
+    <span class="marquee-item">Comfort Redefined</span>
+    <span class="marquee-item">Luxury Athleisure</span>
+    <span class="marquee-item">Doha, Qatar</span>
+    <span class="marquee-item">Premium Linen</span>
+    <span class="marquee-item">Padel Culture</span>
+    <span class="marquee-item">New Collection 2025</span>
+    <span class="marquee-item">Comfort Redefined</span>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-label reveal">Our Identity</p>
+      <h2 class="section-heading reveal reveal-delay-1">BUILT FOR<br><em>Those Who</em><br>MOVE.</h2>
+      <p class="about-body reveal reveal-delay-2">
+        Linen & Layers was born on the padel courts of Doha — where performance meets elegance. We create athleisure that moves with you, crafted from premium fabrics that breathe, flex, and feel effortlessly refined.
+      </p>
+      <p class="about-body reveal reveal-delay-2">
+        Every piece is designed with purpose. Clean lines, considered silhouettes, and materials that honour both craft and comfort. This is sportswear with soul.
+      </p>
+      <a href="#collections" class="btn-primary reveal reveal-delay-3">Explore Collection</a>
+      <div class="about-stats reveal reveal-delay-4">
+        <div class="stat">
+          <span class="stat-number">25+</span>
+          <span class="stat-label">Pieces</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">72</span>
+          <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">QAR</span>
+          <span class="stat-label">Qatar Based</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-image reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1554568218-0f1715e72254?w=800&q=90&auto=format&fit=crop" alt="Linen & Layers brand identity" loading="lazy" />
+      <div class="about-image-badge">Est. Doha 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- Collections -->
+<section id="collections">
+  <div class="collections-header reveal">
+    <div class="collections-header-left">
+      <p class="section-label">The Collection</p>
+      <h2 class="section-heading">SHOP<br><em>The Edit.</em></h2>
+    </div>
+    <p class="collections-header-right">
+      Elevated basics designed for every chapter of your day — morning training sessions, afternoon errands, evening gatherings.
+    </p>
+  </div>
+  <div class="collections-filter reveal">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('tops', this)">Tops</button>
+    <button class="filter-btn" onclick="filterProducts('bottoms', this)">Bottoms</button>
+    <button class="filter-btn" onclick="filterProducts('sets', this)">Sets</button>
+    <button class="filter-btn" onclick="filterProducts('accessories', this)">Accessories</button>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <div class="product-card reveal" data-cat="tops">
+      <div class="product-card-info"><span class="product-badge">New</span></div>
+      <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=85&auto=format&fit=crop" alt="Signature Hoodie" loading="lazy" />
+      <div class="product-overlay">
+        <p class="product-tag">Tops</p>
+        <p class="product-name">Signature Hoodie</p>
+        <span class="product-action">Shop Now →</span>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-1" data-cat="sets">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=85&auto=format&fit=crop" alt="Court Set" loading="lazy" />
+      <div class="product-overlay">
+        <p class="product-tag">Sets</p>
+        <p class="product-name">Court Set</p>
+        <span class="product-action">Shop Now →</span>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-2" data-cat="bottoms">
+      <div class="product-card-info"><span class="product-badge">Bestseller</span></div>
+      <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f43?w=600&q=85&auto=format&fit=crop" alt="Linen Shorts" loading="lazy" />
+      <div class="product-overlay">
+        <p class="product-tag">Bottoms</p>
+        <p class="product-name">Linen Shorts</p>
+        <span class="product-action">Shop Now →</span>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-3" data-cat="accessories">
+      <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=600&q=85&auto=format&fit=crop" alt="Sport Visor" loading="lazy" />
+      <div class="product-overlay">
+        <p class="product-tag">Accessories</p>
+        <p class="product-name">Sport Visor</p>
+        <span class="product-action">Shop Now →</span>
+      </div>
+    </div>
+    <div class="product-card reveal" data-cat="tops">
+      <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=85&auto=format&fit=crop" alt="Layer Tee" loading="lazy" />
+      <div class="product-overlay">
+        <p class="product-tag">Tops</p>
+        <p class="product-name">Layer Tee</p>
+        <span class="product-action">Shop Now →</span>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-1" data-cat="sets">
+      <div class="product-card-info"><span class="product-badge">New</span></div>
+      <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=85&auto=format&fit=crop" alt="Movement Set" loading="lazy" />
+      <div class="product-overlay">
+        <p class="product-tag">Sets</p>
+        <p class="product-name">Movement Set</p>
+        <span class="product-action">Shop Now →</span>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-2" data-cat="bottoms">
+      <img src="https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?w=600&q=85&auto=format&fit=crop" alt="Track Pants" loading="lazy" />
+      <div class="product-overlay">
+        <p class="product-tag">Bottoms</p>
+        <p class="product-name">Track Pants</p>
+        <span class="product-action">Shop Now →</span>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-3" data-cat="accessories">
+      <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=85&auto=format&fit=crop" alt="Sport Cap" loading="lazy" />
+      <div class="product-overlay">
+        <p class="product-tag">Accessories</p>
+        <p class="product-name">Sport Cap</p>
+        <span class="product-action">Shop Now →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Banner -->
+<section id="featured">
+  <div class="featured-bg"></div>
+  <div class="featured-content">
+    <p class="section-label reveal">Limited Drop</p>
+    <h2 class="featured-title reveal reveal-delay-1">THE <em>Padel</em><br>COURT EDIT.</h2>
+    <p class="featured-desc reveal reveal-delay-2">Designed for the game. Built for the lifestyle. Our court-ready capsule collection blends performance and prestige.</p>
+    <a href="#collections" class="btn-primary reveal reveal-delay-3">Shop the Drop</a>
+  </div>
+</section>
+
+<!-- Process / Story -->
+<section id="process">
+  <div class="process-inner">
+    <div class="process-header">
+      <p class="section-label reveal">How We Work</p>
+      <h2 class="section-heading reveal reveal-delay-1">THE <em>Method</em><br>BEHIND<br>THE BRAND.</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <span class="step-number">01</span>
+        <span class="step-icon">🌿</span>
+        <h3 class="step-title">Fabric First</h3>
+        <p class="step-desc">We source only the finest linen and premium blends — fabrics that breathe in Doha's heat and move with your body.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <span class="step-number">02</span>
+        <span class="step-icon">✏️</span>
+        <h3 class="step-title">Considered Design</h3>
+        <p class="step-desc">Every silhouette is drawn with intention — balancing athletic function with the refined aesthetic of luxury casualwear.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <span class="step-number">03</span>
+        <span class="step-icon">🏗️</span>
+        <h3 class="step-title">Crafted Carefully</h3>
+        <p class="step-desc">Small-batch production. No shortcuts. Each piece is constructed to last, with attention to every seam and stitch.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <span class="step-number">04</span>
+        <span class="step-icon">🎾</span>
+        <h3 class="step-title">Worn Everywhere</h3>
+        <p class="step-desc">From padel courts at sunrise to rooftop dinners at dusk. Linen & Layers is built for every chapter of your day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header">
+      <p class="section-label reveal">Community</p>
+      <h2 class="section-heading reveal reveal-delay-1">WHAT THEY<br><em>Say.</em></h2>
+    </div>
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The hoodie is unreal. Wore it on the padel court and got stopped three times asking where it was from. Quality is seriously next level."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80" alt="Ahmed" loading="lazy" />
+          </div>
+          <div>
+            <p class="testimonial-name">Ahmed K.</p>
+            <p class="testimonial-location">Doha, Qatar</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Finally a brand that understands the GCC lifestyle. Luxury without trying too hard. The linen shorts are perfect for everything."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b2eb?w=100&q=80" alt="Sara" loading="lazy" />
+          </div>
+          <div>
+            <p class="testimonial-name">Sara M.</p>
+            <p class="testimonial-location">Doha, Qatar</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Got the full court set and wore it from training to lunch without changing. The fabric stays fresh all day. This is exactly what was missing in Qatar."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Khalid" loading="lazy" />
+          </div>
+          <div>
+            <p class="testimonial-name">Khalid A.</p>
+            <p class="testimonial-location">Lusail, Qatar</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The visor and hoodie combo is my whole personality now. Elevated, minimal, comfortable. Linen & Layers gets it right every time."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Nour" loading="lazy" />
+          </div>
+          <div>
+            <p class="testimonial-name">Nour H.</p>
+            <p class="testimonial-location">The Pearl, Qatar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Instagram -->
+<section id="instagram">
+  <div class="instagram-inner">
+    <div class="instagram-header reveal">
+      <p class="section-label" style="display:inline-block">Follow Along</p>
+      <h2 class="instagram-handle">
+        <a href="https://instagram.com/linenandlayers" target="_blank" rel="noopener">@linenandlayers</a>
+      </h2>
+    </div>
+    <div class="instagram-grid reveal">
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&q=80&auto=format&fit=crop" alt="Instagram" loading="lazy" />
+        <div class="insta-overlay"><span class="insta-icon">📸</span></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1554568218-0f1715e72254?w=400&q=80&auto=format&fit=crop" alt="Instagram" loading="lazy" />
+        <div class="insta-overlay"><span class="insta-icon">📸</span></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1503341338985-95f5f5b28b4e?w=400&q=80&auto=format&fit=crop" alt="Instagram" loading="lazy" />
+        <div class="insta-overlay"><span class="insta-icon">📸</span></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&q=80&auto=format&fit=crop" alt="Instagram" loading="lazy" />
+        <div class="insta-overlay"><span class="insta-icon">📸</span></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80&auto=format&fit=crop" alt="Instagram" loading="lazy" />
+        <div class="insta-overlay"><span class="insta-icon">📸</span></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&q=80&auto=format&fit=crop" alt="Instagram" loading="lazy" />
+        <div class="insta-overlay"><span class="insta-icon">📸</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <p class="section-label reveal">Get In Touch</p>
+      <h2 class="section-heading reveal reveal-delay-1">LET'S<br><em>Connect.</em></h2>
+      <p class="reveal reveal-delay-2">Questions about sizing, wholesale enquiries, or just want to talk athleisure? We're based in Doha and we'd love to hear from you.</p>
+      <div class="contact-info">
+        <div class="contact-detail reveal reveal-delay-2">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p class="contact-detail-label">Location</p>
+            <p class="contact-detail-value">Doha, Qatar<br>Available Nationwide</p>
+          </div>
+        </div>
+        <div class="contact-detail reveal reveal-delay-3">
+          <div class="contact-icon">📱</div>
+          <div>
+            <p class="contact-detail-label">Instagram</p>
+            <p class="contact-detail-value">@linenandlayers</p>
+          </div>
+        </div>
+        <div class="contact-detail reveal reveal-delay-4">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <p class="contact-detail-label">Email</p>
+            <p class="contact-detail-value">hello@linenandlayers.qa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Ahmed" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Al-Rashid" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="you@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Enquiry Type</label>
+        <select>
+          <option>General Enquiry</option>
+          <option>Sizing Help</option>
+          <option>Wholesale / Stockist</option>
+          <option>Collaboration</option>
+          <option>Press & Media</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us what's on your mind..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(event)">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#hero">LINEN <span>&</span> LAYERS</a>
+      <p>Luxury in linen. Comfort in layers. Premium athleisure for the modern lifestyle, crafted in Doha.</p>
+      <div class="social-links">
+        <a class="social-link" href="https://instagram.com/linenandlayers" target="_blank" rel="noopener" title="Instagram">◎</a>
+        <a class="social-link" href="#" title="TikTok">▶</a>
+        <a class="social-link" href="#" title="WhatsApp">✉</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#collections">New Arrivals</a></li>
+        <li><a href="#collections">Tops</a></li>
+        <li><a href="#collections">Bottoms</a></li>
+        <li><a href="#collections">Sets</a></li>
+        <li><a href="#collections">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Brand</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#process">Our Story</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Linen & Layers. All rights reserved. Doha, Qatar.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Custom Cursor ──
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateCursor() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // ── Header scroll ──
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Hero bg parallax ──
+  const heroBg = document.getElementById('heroBg');
+  setTimeout(() => heroBg.classList.add('loaded'), 100);
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    heroBg.style.transform = `translateY(${scrolled * 0.3}px)`;
+  });
+
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // ── Mobile menu ──
+  let menuOpen = false;
+  function toggleMobile() {
+    menuOpen = !menuOpen;
+    document.getElementById('mobileMenu').classList.toggle('open', menuOpen);
+    const h1 = document.getElementById('h1');
+    const h2 = document.getElementById('h2');
+    const h3 = document.getElementById('h3');
+    if (menuOpen) {
+      h1.style.transform = 'translateY(7px) rotate(45deg)';
+      h2.style.opacity = '0';
+      h3.style.transform = 'translateY(-7px) rotate(-45deg)';
+    } else {
+      h1.style.transform = ''; h2.style.opacity = ''; h3.style.transform = '';
+    }
+  }
+  function closeMobile() {
+    menuOpen = false;
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('h1').style.transform = '';
+    document.getElementById('h2').style.opacity = '';
+    document.getElementById('h3').style.transform = '';
+  }
+
+  // ── Product filter ──
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = show ? '' : 'none';
+    });
+  }
+
+  // ── Testimonials drag scroll ──
+  const track = document.getElementById('testimonialsTrack');
+  let isDragging = false, startX, scrollLeft;
+  track.addEventListener('mousedown', e => {
+    isDragging = true;
+    track.classList.add('dragging');
+    startX = e.pageX - track.offsetLeft;
+    scrollLeft = track.scrollLeft;
+  });
+  track.addEventListener('mouseleave', () => { isDragging = false; track.classList.remove('dragging'); });
+  track.addEventListener('mouseup', () => { isDragging = false; track.classList.remove('dragging'); });
+  track.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    track.scrollLeft = scrollLeft - walk;
+  });
+
+  // ── Form submit ──
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#2d5a27';
+    btn.style.color = '#a8d8a0';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  }
+
+  // ── Smooth counter animation ──
+  function animateCounter(el, target, suffix = '') {
+    let current = 0;
+    const step = target / 50;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current) + suffix;
+    }, 30);
+  }
+
+  const statsObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const statNumbers = entry.target.querySelectorAll('.stat-number');
+        statNumbers.forEach(el => {
+          const text = el.textContent;
+          if (text === '25+') animateCounter(el, 25, '+');
+          if (text === '72') animateCounter(el, 72);
+        });
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsSection = document.querySelector('.about-stats');
+  if (statsSection) statsObserver.observe(statsSection);
+</script>
+</body>
+</html>
